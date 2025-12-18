@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faxnew | Blockchain & AI Innovator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #302b63, #0f0c29);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        header {
+            position: relative;
+            height: 100vh;
+            background: url('https://thumbs.dreamstime.com/b/futuristic-ai-woman-face-holographic-elements-glowing-neural-network-lines-abstract-digital-background-futuristic-ai-woman-381930760.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(48,43,99,0.8), rgba(15,12,41,0.9));
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 20px;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #bb86fc;
+            text-shadow: 0 0 20px #bb86fc;
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #03dac6;
+        }
+        .tagline {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .cta-btn {
+            background: #bb86fc;
+            color: #121212;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(187,134,252,0.5);
+        }
+        .cta-btn:hover {
+            background: #03dac6;
+            transform: scale(1.1);
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18,18,18,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        nav ul li {
+            margin: 0 20px;
+        }
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #bb86fc;
+        }
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: #bb86fc;
+            text-shadow: 0 0 10px #bb86fc;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(187,134,252,0.3);
+            transition: transform 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 0 30px rgba(187,134,252,0.4);
+        }
+        .skill {
+            margin-bottom: 30px;
+        }
+        .skill-name {
+            margin-bottom: 10px;
+        }
+        .skill-bar {
+            background: rgba(255,255,255,0.1);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, #bb86fc, #03dac6);
+            width: 0;
+            transition: width 2s ease;
+        }
+        .testimonial {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-left: 5px solid #bb86fc;
+            font-style: italic;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .image-gallery img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.4s;
+        }
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+        #contact p {
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+        #contact a {
+            color: #bb86fc;
+        }
+        #map {
+            height: 400px;
+            margin-top: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(18,18,18,0.9);
+        }
+        .particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://thumbs.dreamstime.com/b/futuristic-ai-woman-face-holographic-elements-glowing-neural-network-lines-abstract-digital-background-futuristic-ai-woman-381930760.jpg') center/cover;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#demos">Demos</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="particles"></div>
+        <div class="header-content" data-aos="fade-up">
+            <div class="logo">Faxnew</div>
+            <h1>Making it Fax and New</h1>
+            <p class="tagline">We Create, Build and others Follow</p>
+            <button class="cta-btn">Get In Touch</button>
+        </div>
+    </header>
+
+    <section id="demos" data-aos="fade-up">
+        <h2>Demo Preview of My Work</h2>
+        <div class="grid">
+            <div class="card" data-aos="zoom-in">
+                <h3>Innodivine Hotel</h3>
+    <img src="Innodivine.png" height="180" width="280" alt="Innodivine Hotel Website">
+    <p>I created this Website for Innodivine Hotel in Uyo | Working Very Perfect till Date. 
+        <a href="https://innodivinehotels.com.ng" target="_blank" style="color: #bb86fc; font-weight: bold; text-decoration: underline;">Read More</a>
+    </p>
+            </div> <div class="card" data-aos="zoom-in">
+                <h3>Fabulous and More</h3>
+    <img src="Fabulous%20and%20more.png" height="180" width="280" alt="Innodivine Hotel Website">
+    <p>This Was For Fabulous and More Uyo | Working Very Perfect till Date. 
+        <a href="https://innodivinehotels.com.ng" target="_blank" style="color: #bb86fc; font-weight: bold; text-decoration: underline;">Read More</a>
+    </p>
+            </div> <div class="card" data-aos="zoom-in">
+                <h3>Faxnio</h3>
+    <img src="Finaxio.jpg" height="180" width="280" alt="Innodivine Hotel Website">
+    <p>I created this Website for Innodivine Hotel in Uyo | Working Very Perfect till Date. 
+        <a href="https://innodivinehotels.com.ng" target="_blank" style="color: #bb86fc; font-weight: bold; text-decoration: underline;">Read More</a>
+    </p>
+            </div> <div class="card" data-aos="zoom-in">
+                <h3>Innodivine Hotel</h3>
+    <img src="Innodivine.png" height="180" width="280" alt="Innodivine Hotel Website">
+    <p>I created this Website for Innodivine Hotel in Uyo | Working Very Perfect till Date. 
+        <a href="Portfolio.html"target="_blank" style="color: #bb86fc; font-weight: bold; text-decoration: underline;">Read More</a>
+    </p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <h3>Nutry Lyfe</h3>
+                <img src="Nutrylyfe.png" height="180" width="280" alt="Nutry Lyfe">
+                <p>The Website has, Dashboard, Registration, Matric, and More.
+                <a href="https://home.nutrylyfe.com" target="_blank" style="color: #bb86fc; font-weight: bold; text-decoration: underline;">Read More</a></p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="400">
+                <h3>Netflix Demo</h3>
+                <img src="Netflix%20Demo.png" height="180" width="280" alt="Netflix Demo">
+                <p>High-end designs blending blockchain aesthetics with AI interactivity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" data-aos="fade-up">
+        <h2>Testimonials</h2>
+        <div class="grid">
+            <div class="testimonial" data-aos="fade-right">
+                <p>"Faxnew transformed our vision into a blockchain masterpiece. Truly next-level!"</p>
+                <p><strong>— Client Alpha</strong></p>
+            </div>
+            <div class="testimonial" data-aos="fade-left">
+                <p>"The AI integration is mind-blowing. Feels like living in the future."</p>
+                <p><strong>— Partner Nexus</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" data-aos="fade-up">
+        <h2>Skills</h2>
+        <div class="grid">
+            <div class="skill" data-aos="fade-up">
+                <div class="skill-name">Blockchain Development</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div><span>95%</span>
+            </div>
+            <div class="skill" data-aos="fade-up" data-aos-delay="200">
+                <div class="skill-name">AI & Machine Learning</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div><span>90%</span>
+            </div>
+            <div class="skill" data-aos="fade-up" data-aos-delay="400">
+                <div class="skill-name">Web3 Design</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div><span>92%</span>
+            </div>
+            <div class="skill" data-aos="fade-up" data-aos-delay="600">
+                <div class="skill-name">Creative Fiction</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div><span>85%</span>
+            </div><div class="skill" data-aos="fade-up" data-aos-delay="600">
+                <div class="skill-name">Html | CSS | JavaScript</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div><span>90%</span>
+            </div><div class="skill" data-aos="fade-up" data-aos-delay="600">
+                <div class="skill-name">Java | Python</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div><span>85%</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" data-aos="fade-up">
+        <h2>About Faxnew</h2>
+        <p style="text-align:center; font-size:1.3em; max-width:800px; margin:0 auto;">
+            Faxnew is a visionary developer and creator at the forefront of Web developmen, technology and artificial intelligence. 
+            Specializing in decentralized solutions infused with sci-fi inspired AI, Faxnew builds immersive digital experiences 
+            that push the boundaries of what's possible. Visit his Page on Facebook at <a href="https://web.facebook.com/icelovefaxnew/?_rdc=1&_rdr#">Faxnew Digital Marketing Hub </a>
+        </p>
+    </section>
+
+    <section id="partners" data-aos="fade-up">
+        <h2>People That Partner With Me</h2>
+        <div class="grid">
+            <div class="card" data-aos="flip-left">
+                <h3>Nutry Lyfe</h3>
+                <p>NutryLyfe- Health and wealth</p>
+                <span>Nutry Lyfe products are crafted using 100% organic, natural herbs, ensuring that every ingredient is free from synthetic additives, pesticides, and harmful ...<a href="https://home.nutrylyfe.com/">Read More </a>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+                <h3>Neural Fiction Collective</h3>
+                <p>AI-driven storytelling partnerships.</p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="400">
+                <h3>Web3 Creators Network</h3>
+                <p>Global design and development alliances.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" data-aos="fade-up">
+        <h2>Image Gallery</h2>
+        <div class="image-gallery">
+            <img src="https://thumbs.dreamstime.com/b/futuristic-ai-woman-face-holographic-elements-glowing-neural-network-lines-abstract-digital-background-futuristic-ai-woman-381930760.jpg" alt="AI Vision" data-aos="zoom-in">
+            <img src="https://thumbs.dreamstime.com/b/neon-network-connection-abstract-data-visualization-background-futuristic-abstract-background-interconnected-glowing-nodes-389339979.jpg" alt="Blockchain Network" data-aos="zoom-in" data-aos-delay="200">
+            <img src="https://thumbs.dreamstime.com/b/intriguing-ai-cyber-face-portrait-futuristic-scifi-design-vibrant-neon-eyes-perfect-digital-art-gaming-captivating-371933153.jpg" alt="Cyber Portrait" data-aos="zoom-in" data-aos-delay="400"><img src="https://thumbs.dreamstime.com/b/intriguing-ai-cyber-face-portrait-futuristic-scifi-design-vibrant-neon-eyes-perfect-digital-art-gaming-captivating-371933153.jpg" alt="Cyber Portrait" data-aos="zoom-in" data-aos-delay="400"><img src="https://thumbs.dreamstime.com/b/intriguing-ai-cyber-face-portrait-futuristic-scifi-design-vibrant-neon-eyes-perfect-digital-art-gaming-captivating-371933153.jpg" alt="Cyber Portrait" data-aos="zoom-in" data-aos-delay="400">
+            <img src="https://static.vecteezy.com/system/resources/previews/006/970/888/non_2x/digital-cyberspace-futuristic-purple-color-particles-wave-flowing-with-lines-and-dots-connection-technology-network-abstract-background-3d-rendering-free-photo.jpg" alt="Particles Flow" data-aos="zoom-in" data-aos-delay="600">
+        </div>
+    </section>
+
+    <section id="contact" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Phone: 08137391412</p>
+        <p>WhatsApp: 09053284121</p>
+        <p>Email: <a href="mailto:Faxnewstudio@gmail.com">Faxnewstudio@gmail.com</a></p>
+        <p>Address: 89 Atiku Abubakar Avenue, Uyo, Akwa Ibom State</p>
+        <div id="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.0000000000005!2d7.912477!3d5.033333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x105d5f5f5f5f5f5f%3A0x5f5f5f5f5f5f5f5f!2sAtiku+Abubakar+Ave%2C+Uyo!5e0!3m2!1sen!2sng!4v1630000000000" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Faxnew. All Rights Reserved.</p>
+        <p>Phone: 08137391412 | WhatsApp: 09053284121 | Email: Faxnewstudio@gmail.com</p>
+        <p>89 Atiku Abubakar Avenue, Uyo, Akwa Ibom State</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1200,
+            once: true
+        });
+        // Animate skill bars on scroll
+        const skillsSection = document.querySelector('#skills');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                document.querySelectorAll('.skill-progress').forEach(bar => {
+                    bar.style.width = bar.parentElement.nextElementSibling.textContent;
+                });
+            }
+        });
+        observer.observe(skillsSection);
+    </script>
+</body>
+</html>
